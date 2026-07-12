@@ -1,3 +1,4 @@
+import { useState } from "react"
 import { motion } from "framer-motion"
 import { Building2, Calendar, CheckCircle2 } from "lucide-react"
 import {
@@ -8,8 +9,47 @@ import {
   CardDescription,
 } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
+import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { SectionHeading } from "@/components/section-heading"
 import { projects } from "@/lib/data"
+
+function ProjectScreenshots({
+  screenshots,
+}: {
+  screenshots: { src: string; alt: string }[]
+}) {
+  const [openIndex, setOpenIndex] = useState<number | null>(null)
+
+  return (
+    <div className="mt-4 grid grid-cols-4 gap-2">
+      {screenshots.map((shot, i) => (
+        <Dialog
+          key={shot.src}
+          open={openIndex === i}
+          onOpenChange={(open) => setOpenIndex(open ? i : null)}
+        >
+          <DialogTrigger asChild>
+            <button
+              type="button"
+              className="overflow-hidden rounded-md border transition-opacity hover:opacity-80"
+            >
+              <img
+                src={shot.src}
+                alt={shot.alt}
+                loading="lazy"
+                className="aspect-video w-full object-cover object-top"
+              />
+            </button>
+          </DialogTrigger>
+          <DialogContent>
+            <DialogTitle>{shot.alt}</DialogTitle>
+            <img src={shot.src} alt={shot.alt} className="w-full rounded-md" />
+          </DialogContent>
+        </Dialog>
+      ))}
+    </div>
+  )
+}
 
 export function Projects() {
   return (
@@ -67,6 +107,10 @@ export function Projects() {
                       </Badge>
                     ))}
                   </div>
+
+                  {"screenshots" in project && project.screenshots && (
+                    <ProjectScreenshots screenshots={project.screenshots} />
+                  )}
                 </CardContent>
               </Card>
             </motion.div>

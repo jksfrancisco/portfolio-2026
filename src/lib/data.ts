@@ -166,6 +166,12 @@ export const projects = [
       "Integrated full audit logging, secure document file serving, and enrollment reference number control to meet institutional compliance requirements.",
     ],
     stack: ["Next.js", "Laravel 12", "REST API", "RBAC", "MySQL"],
+    screenshots: [
+      { src: "/screenshots/zims-login.png", alt: "ZIMS login page" },
+      { src: "/screenshots/zims-dashboard.png", alt: "ZIMS dashboard page" },
+      { src: "/screenshots/zims-student.png", alt: "ZIMS student page" },
+      { src: "/screenshots/zims-export.png", alt: "ZIMS export page" },
+    ],
   },
   {
     name: "AuSIMS",
