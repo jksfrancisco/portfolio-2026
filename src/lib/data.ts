@@ -5,10 +5,11 @@ export const profile = {
   location: "Zamboanga City, Philippines",
   availability: "Open to Remote & Onsite",
   email: "jkfranciscosalon@gmail.com",
-  linkedin: "linkedin.com/in/james-f-b802a0319",
-  linkedinUrl: "https://linkedin.com/in/james-f-b802a0319",
+  resumeUrl: "/FRANCISCO_JAMES_KHEIL_RESUME.pdf",
+  portfolio: "jks-francisco.vercel.app",
+  portfolioUrl: "https://jks-francisco.vercel.app/",
   overview:
-    "Full Stack Developer and UI/UX Designer with 5+ years of experience delivering production web applications across fintech, government, and educational sectors. Proficient in React.js / Next.js front-ends, C# / Spring Boot / Laravel back-ends, and containerized microservices using Docker and Podman. Hands-on with the full product lifecycle — from Figma wireframes to deployed, scaled services on GitLab CI/CD. Recognized for writing clean, maintainable code, owning features end-to-end, and thriving in lean agile teams. Open to remote and onsite opportunities.",
+    "Full Stack Developer and UI/UX Designer with 3+ years of experience delivering production web applications across fintech and education. Proficient in React.js / Next.js front-ends, C# / Spring Boot / Laravel back-ends, and containerized microservices using Docker and Podman. Hands-on with the full product lifecycle — from Figma wireframes to deployed, scaled services on GitLab CI/CD. Recognized for writing clean, maintainable code, owning features end-to-end, and thriving in lean agile teams. Open to remote and onsite opportunities.",
 }
 
 export const skills = [
@@ -88,7 +89,14 @@ export const skills = [
 
 export const experience = [
   {
-    role: "Software Engineer & UI/UX Designer",
+    role: "Software Developer",
+    progression: [
+      { title: "Software Developer", period: "2026 – Present" },
+      { title: "Application Engineer", period: "2025 – 2026" },
+      { title: "Software Engineer", period: "2023 – 2025" },
+    ],
+    progressionNote:
+      "Advanced through three positions since joining in 2023, in recognition of strong performance.",
     company: "Palawan Group of Companies",
     location: "Remote",
     period: "Jan 2023 – Present",
@@ -115,40 +123,6 @@ export const experience = [
       },
     ],
   },
-  {
-    role: "Computer Programmer",
-    company: "Computer Services Division — City Government of Zamboanga",
-    location: "Onsite",
-    period: "Jun 2022 – Dec 2022",
-    current: false,
-    projects: [
-      {
-        name: null,
-        bullets: [
-          "Engineered a Laravel-based web application enabling citizens to securely access and download personal government records online, reducing in-office queuing and manual processing.",
-          "Maintained and optimized legacy government systems — resolved critical bugs and improved database query performance, resulting in more reliable daily service operations.",
-          "Produced technical documentation and conducted hands-on training sessions for 10+ non-technical staff, ensuring smooth system adoption across departments.",
-        ],
-      },
-    ],
-  },
-  {
-    role: "Freelance Web Developer",
-    company: "Upwork — Remote (International Clients)",
-    location: "Remote",
-    period: "2019 – 2022",
-    current: false,
-    projects: [
-      {
-        name: null,
-        bullets: [
-          "Delivered 10+ client projects — business landing pages, portfolio sites, and CRUD web apps — using HTML5, CSS3, JavaScript, React.js, and PHP.",
-          "Maintained top-rated client satisfaction by communicating requirements clearly, providing regular progress updates, and meeting all deadlines.",
-          "Integrated third-party APIs (payment gateways, Google Maps, social auth) and optimized pages for performance and SEO.",
-        ],
-      },
-    ],
-  },
 ]
 
 export const projects = [
@@ -156,7 +130,7 @@ export const projects = [
     name: "ZIMS",
     tagline: "Student & Employee Management System",
     org: "LiloByte (Freelance) — Zamboanga Chong Hua High School",
-    period: "2024 – Present",
+    period: "Mar 2026 – Present",
     description:
       "Sole architect, designer, and developer of a full-featured school information management system covering enrollment, grading, finance, HR, and document management — digitizing previously manual paper-based processes.",
     bullets: [
@@ -167,10 +141,10 @@ export const projects = [
     ],
     stack: ["Next.js", "Laravel 12", "REST API", "RBAC", "MySQL"],
     screenshots: [
-      { src: "/screenshots/zims-login.png", alt: "ZIMS login page" },
-      { src: "/screenshots/zims-dashboard.png", alt: "ZIMS dashboard page" },
-      { src: "/screenshots/zims-student.png", alt: "ZIMS student page" },
-      { src: "/screenshots/zims-export.png", alt: "ZIMS export page" },
+      { src: "/screenshots/zims-login.webp", alt: "ZIMS login page" },
+      { src: "/screenshots/zims-dashboard.webp", alt: "ZIMS dashboard page" },
+      { src: "/screenshots/zims-student.webp", alt: "ZIMS student page" },
+      { src: "/screenshots/zims-export.webp", alt: "ZIMS export page" },
     ],
   },
   {
@@ -187,20 +161,6 @@ export const projects = [
       "Containerized services with Docker/Podman and ran CI/CD pipelines on GitLab.",
     ],
     stack: ["Next.js", "Material UI", "C#", "Spring Boot", "Docker", "GitLab CI/CD"],
-  },
-  {
-    name: "Government Records Portal",
-    tagline: "Citizen Self-Service Records Platform",
-    org: "City Government of Zamboanga",
-    period: "2022",
-    description:
-      "Laravel-based public service application enabling citizens to securely access and download personal government records online, cutting in-office queuing and manual processing.",
-    bullets: [
-      "Built secure authentication and document retrieval flows for sensitive government records.",
-      "Optimized legacy database queries for more reliable daily service operations.",
-      "Trained 10+ non-technical staff for smooth adoption across departments.",
-    ],
-    stack: ["Laravel", "PHP", "MySQL"],
   },
 ]
 

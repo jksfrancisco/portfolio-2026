@@ -1,72 +1,43 @@
 import { motion } from "framer-motion"
-import {
-  Code2,
-  LayoutTemplate,
-  Server,
-  PenTool,
-  Database,
-  Wrench,
-  Workflow,
-} from "lucide-react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
 import { SectionHeading } from "@/components/section-heading"
 import { skills } from "@/lib/data"
 
-const icons: Record<string, React.ComponentType<{ className?: string }>> = {
-  Languages: Code2,
-  "Front-End": LayoutTemplate,
-  "Back-End": Server,
-  "UI/UX Design": PenTool,
-  Databases: Database,
-  "DevOps & Tools": Wrench,
-  Methods: Workflow,
-}
-
 export function Skills() {
   return (
-    <section id="skills" className="scroll-mt-24 bg-muted/30 py-20 sm:py-28">
+    <section id="skills" className="scroll-mt-16 py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="Skills"
-          title="Technical skill set"
-          description="A full-stack toolkit spanning front-end craftsmanship, back-end architecture, and the UI/UX process that ties them together."
-        />
+        <SectionHeading title="What I work with" />
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {skills.map((group, i) => {
-            const Icon = icons[group.category] ?? Code2
-            return (
-              <motion.div
-                key={group.category}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.5, delay: (i % 3) * 0.08 }}
-              >
-                <Card className="h-full transition-colors hover:bg-card/80">
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2 text-sm">
-                      <span className="flex size-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                        <Icon className="size-4" />
-                      </span>
-                      {group.category}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="flex flex-wrap gap-1.5">
-                      {group.items.map((item) => (
-                        <Badge key={item} variant="secondary">
-                          {item}
-                        </Badge>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            )
-          })}
-        </div>
+        <dl>
+          {skills.map((group) => (
+            <motion.div
+              key={group.category}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ staggerChildren: 0.035 }}
+              className="grid gap-3 border-t border-input py-5 sm:grid-cols-[12rem_1fr] sm:gap-8"
+            >
+              <dt className="font-heading text-lg font-semibold">
+                {group.category}
+              </dt>
+              <dd className="flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <motion.span
+                    key={item}
+                    variants={{
+                      hidden: { opacity: 0, x: -10 },
+                      show: { opacity: 1, x: 0 },
+                    }}
+                    className="rounded-md bg-secondary px-3 py-1.5"
+                  >
+                    {item}
+                  </motion.span>
+                ))}
+              </dd>
+            </motion.div>
+          ))}
+        </dl>
       </div>
     </section>
   )

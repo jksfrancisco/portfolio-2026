@@ -1,103 +1,78 @@
+import { useEffect, useState } from "react"
 import { motion } from "framer-motion"
-import { Mail, MapPin } from "lucide-react"
+import { Check, Copy, FileDown, Mail } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
-import { SectionHeading } from "@/components/section-heading"
-import { LinkedinIcon } from "@/components/icons"
 import { profile } from "@/lib/data"
 
-const channels = [
-  {
-    icon: Mail,
-    label: "Email",
-    value: profile.email,
-    href: `mailto:${profile.email}`,
-  },
-  {
-    icon: LinkedinIcon,
-    label: "LinkedIn",
-    value: profile.linkedin,
-    href: profile.linkedinUrl,
-  },
-  {
-    icon: MapPin,
-    label: "Location",
-    value: profile.location,
-    href: undefined,
-  },
-]
+const onPanel =
+  "border-white/40 bg-transparent text-white hover:bg-white/15 hover:text-white dark:border-white/40 dark:bg-transparent dark:hover:bg-white/15"
+
+function CopyEmail() {
+  const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle")
+
+  useEffect(() => {
+    if (status === "idle") return
+    const timer = setTimeout(() => setStatus("idle"), 2500)
+    return () => clearTimeout(timer)
+  }, [status])
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email)
+      setStatus("copied")
+    } catch {
+      setStatus("failed")
+    }
+  }
+
+  return (
+    <Button variant="outline" size="xl" className={onPanel} onClick={copy}>
+      {status === "copied" ? <Check /> : <Copy />}
+      <span aria-live="polite">
+        {status === "copied"
+          ? "Email copied"
+          : status === "failed"
+            ? "Select the address above"
+            : "Copy email"}
+      </span>
+    </Button>
+  )
+}
 
 export function Contact() {
   return (
-    <section id="contact" className="scroll-mt-24 py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="Contact"
-          title="Let's build something together"
-          description="Open to remote and onsite roles. Reach out and I'll get back to you as soon as possible."
-        />
-
-        <div className="grid gap-4 sm:grid-cols-3">
-          {channels.map((channel, i) => {
-            const Icon = channel.icon
-            const content = (
-              <Card className="h-full transition-colors hover:bg-card/80">
-                <CardContent className="flex flex-col items-start gap-3">
-                  <span className="flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                    <Icon className="size-4.5" />
-                  </span>
-                  <div>
-                    <p className="text-xs text-muted-foreground">
-                      {channel.label}
-                    </p>
-                    <p className="mt-0.5 text-sm font-medium break-words text-foreground">
-                      {channel.value}
-                    </p>
-                  </div>
-                </CardContent>
-              </Card>
-            )
-
-            return (
-              <motion.div
-                key={channel.label}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.5, delay: i * 0.08 }}
-              >
-                {channel.href ? (
-                  <a
-                    href={channel.href}
-                    target={channel.href.startsWith("http") ? "_blank" : undefined}
-                    rel={channel.href.startsWith("http") ? "noreferrer" : undefined}
-                    className="block h-full"
-                  >
-                    {content}
-                  </a>
-                ) : (
-                  content
-                )}
-              </motion.div>
-            )
-          })}
-        </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="mt-10 flex justify-center"
-        >
-          <Button size="lg" asChild>
+    <section id="contact" className="scroll-mt-16 px-4 pt-20 sm:px-6 sm:pt-28 lg:px-8">
+      <motion.div
+        initial={{ clipPath: "inset(12% 8% 12% 8% round 24px)" }}
+        whileInView={{ clipPath: "inset(0% 0% 0% 0% round 24px)" }}
+        viewport={{ once: true, amount: 0.35 }}
+        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        className="mx-auto max-w-6xl bg-[#2a49c8] px-6 py-16 text-white sm:px-12 sm:py-24"
+      >
+        <h2 className="max-w-3xl font-heading text-4xl leading-[1.02] font-extrabold tracking-tight text-balance sm:text-6xl">
+          Looking for an engineer who can own the whole feature?
+        </h2>
+        <p className="mt-6 max-w-xl text-lg text-white/85">
+          I'm open to remote and onsite roles. Tell me what you're building at{" "}
+          <span className="font-medium break-words text-white select-all">
+            {profile.email}
+          </span>
+          .
+        </p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Button variant="cta" size="xl" asChild>
             <a href={`mailto:${profile.email}`}>
-              <Mail data-icon="inline-start" />
-              Send me an email
+              <Mail /> Email me
             </a>
           </Button>
-        </motion.div>
-      </div>
+          <CopyEmail />
+          <Button variant="outline" size="xl" className={onPanel} asChild>
+            <a href={profile.resumeUrl} target="_blank" rel="noreferrer">
+              <FileDown /> Resume
+            </a>
+          </Button>
+        </div>
+      </motion.div>
     </section>
   )
 }

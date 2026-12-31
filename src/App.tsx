@@ -1,33 +1,38 @@
+import { MotionConfig } from "framer-motion"
 import { ThemeProvider } from "@/lib/theme-provider"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { Navbar } from "@/components/navbar"
+import { MobileCta } from "@/components/mobile-cta"
 import { Hero } from "@/components/sections/hero"
-import { About } from "@/components/sections/about"
-import { Skills } from "@/components/sections/skills"
-import { Experience } from "@/components/sections/experience"
+import { Process } from "@/components/sections/process"
 import { Projects } from "@/components/sections/projects"
-import { Education } from "@/components/sections/education"
+import { Experience } from "@/components/sections/experience"
+import { Skills } from "@/components/sections/skills"
+import { About } from "@/components/sections/about"
 import { Contact } from "@/components/sections/contact"
 import { Footer } from "@/components/footer"
 
 function App() {
   return (
     <ThemeProvider>
-      <TooltipProvider>
-        <div className="min-h-svh bg-background text-foreground">
-          <Navbar />
-          <main>
-            <Hero />
-            <About />
-            <Skills />
-            <Experience />
-            <Projects />
-            <Education />
-            <Contact />
-          </main>
-          <Footer />
-        </div>
-      </TooltipProvider>
+      <MotionConfig reducedMotion="user">
+        <TooltipProvider>
+          <div className="min-h-svh bg-background text-foreground">
+            <Navbar />
+            <main>
+              <Hero />
+              <Process />
+              <Projects />
+              <Experience />
+              <Skills />
+              <About />
+              <Contact />
+            </main>
+            <Footer />
+            <MobileCta />
+          </div>
+        </TooltipProvider>
+      </MotionConfig>
     </ThemeProvider>
   )
 }
