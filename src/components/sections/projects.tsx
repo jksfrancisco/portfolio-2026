@@ -1,79 +1,7 @@
-import { useState } from "react"
-import { AnimatePresence, motion } from "framer-motion"
-import { Maximize2 } from "lucide-react"
-import {
-  Dialog,
-  DialogContent,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog"
+import { motion } from "framer-motion"
+import { ScreenshotCarousel } from "@/components/screenshot-carousel"
 import { SectionHeading } from "@/components/section-heading"
 import { project } from "@/lib/data"
-import { cn } from "@/lib/utils"
-
-type Screenshot = { src: string; alt: string }
-
-function Gallery({ screenshots }: { screenshots: Screenshot[] }) {
-  const [index, setIndex] = useState(0)
-  const shot = screenshots[index]
-
-  return (
-    <div>
-      <Dialog>
-        <DialogTrigger asChild>
-          <button
-            type="button"
-            aria-label={`Enlarge ${shot.alt}`}
-            className="group relative block aspect-[1600/867] w-full cursor-zoom-in overflow-hidden rounded-xl border border-input bg-[#05070f] outline-none focus-visible:ring-3 focus-visible:ring-ring"
-          >
-            <AnimatePresence initial={false}>
-              <motion.img
-                key={shot.src}
-                src={shot.src}
-                alt={shot.alt}
-                width={1600}
-                height={867}
-                loading="lazy"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.35 }}
-                className="absolute inset-0 size-full object-cover"
-              />
-            </AnimatePresence>
-            <span className="absolute right-3 bottom-3 rounded-lg bg-marigold p-2 text-marigold-ink opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-              <Maximize2 className="size-4" />
-            </span>
-          </button>
-        </DialogTrigger>
-        <DialogContent className="max-w-6xl">
-          <DialogTitle>{shot.alt}</DialogTitle>
-          <img src={shot.src} alt={shot.alt} className="w-full rounded-md" />
-        </DialogContent>
-      </Dialog>
-
-      <div className="mt-3 grid grid-cols-4 gap-3">
-        {screenshots.map((s, i) => (
-          <button
-            key={s.src}
-            type="button"
-            aria-label={`Show ${s.alt}`}
-            aria-pressed={i === index}
-            onClick={() => setIndex(i)}
-            className={cn(
-              "overflow-hidden rounded-lg border-2 transition outline-none focus-visible:ring-3 focus-visible:ring-ring",
-              i === index
-                ? "border-marigold"
-                : "border-transparent opacity-60 hover:opacity-100"
-            )}
-          >
-            <img src={s.src} alt="" loading="lazy" className="w-full" />
-          </button>
-        ))}
-      </div>
-    </div>
-  )
-}
 
 export function Projects() {
   return (
@@ -87,7 +15,10 @@ export function Projects() {
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         >
-          <Gallery screenshots={project.screenshots} />
+          <ScreenshotCarousel
+            label={`${project.name} screenshots`}
+            screenshots={project.screenshots}
+          />
         </motion.div>
 
         <div className="mt-10 grid gap-8 border-t-4 border-primary pt-6 lg:grid-cols-[1fr_1.6fr] lg:gap-16">

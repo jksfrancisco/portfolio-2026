@@ -120,10 +120,26 @@ export const project = {
     "The school used to run on paper. This system brings enrollment, grades, finance, and staff records into one place, and prepares transcripts and student records automatically.",
   stack: ["Laravel 12", "Next.js", "REST API"],
   screenshots: [
-    { src: "/screenshots/zims-login.webp", alt: "school system login page" },
-    { src: "/screenshots/zims-dashboard.webp", alt: "school system dashboard" },
-    { src: "/screenshots/zims-student.webp", alt: "school system student page" },
-    { src: "/screenshots/zims-export.webp", alt: "school system export page" },
+    {
+      src: "/screenshots/zims-login.webp",
+      alt: "School system login page",
+      caption: "Login",
+    },
+    {
+      src: "/screenshots/zims-dashboard.webp",
+      alt: "School system dashboard",
+      caption: "Dashboard",
+    },
+    {
+      src: "/screenshots/zims-student.webp",
+      alt: "School system student page",
+      caption: "Students",
+    },
+    {
+      src: "/screenshots/zims-export.webp",
+      alt: "School system export page",
+      caption: "Export",
+    },
   ],
 }
 
