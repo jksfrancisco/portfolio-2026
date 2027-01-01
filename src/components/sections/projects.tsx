@@ -107,11 +107,17 @@ export function Projects() {
               ))}
             </ul>
           </div>
-          <ul className="list-disc space-y-3 pl-5 text-lg marker:text-primary">
-            {project.bullets.map((bullet) => (
-              <li key={bullet}>{bullet}</li>
-            ))}
-          </ul>
+          <div>
+            <p className="text-xl text-pretty">{project.summary}</p>
+            <h4 className="mt-8 font-heading font-semibold">
+              Technical details
+            </h4>
+            <ul className="mt-3 list-disc space-y-2.5 pl-5 text-muted-foreground marker:text-primary">
+              {project.bullets.map((bullet) => (
+                <li key={bullet}>{bullet}</li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

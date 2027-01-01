@@ -2,7 +2,7 @@ import { SectionHeading } from "@/components/section-heading"
 import { certification, education, profile } from "@/lib/data"
 
 const facts = [
-  { label: "Experience", value: "3+ years" },
+  { label: "Experience", value: "4 years" },
   { label: "Industries", value: "Fintech and education" },
   { label: "Based in", value: profile.location },
 ]

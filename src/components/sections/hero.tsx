@@ -1,5 +1,6 @@
 import { motion } from "framer-motion"
 import { FileDown, Mail, MapPin } from "lucide-react"
+import { IdBadge } from "@/components/id-badge"
 import { Button } from "@/components/ui/button"
 import { profile } from "@/lib/data"
 
@@ -9,10 +10,10 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="flex min-h-[calc(100svh-2rem)] items-center pt-24 pb-12"
+      className="flex min-h-[calc(100svh-2rem)] overflow-x-clip"
     >
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.25fr_0.75fr] lg:px-8">
-        <div>
+      <div className="mx-auto grid w-full max-w-6xl gap-12 px-4 pb-12 sm:px-6 lg:grid-cols-[1.25fr_0.75fr] lg:px-8 lg:pb-0">
+        <div className="self-center pt-24 lg:pb-12">
           <h1 className="font-heading text-[clamp(2.75rem,8vw,5.5rem)] leading-[0.95] font-extrabold tracking-[-0.035em]">
             {["James Kheil", "Francisco"].map((line, i) => (
               <span key={line} className="block overflow-hidden pb-[0.1em]">
@@ -34,8 +35,8 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.5 }}
           >
             <p className="mt-6 max-w-xl text-xl text-pretty text-muted-foreground sm:text-2xl">
-              Software engineer. I design the interface, build the system behind
-              it, and ship both to production.
+              Software engineer. I build websites and business systems that
+              replace paperwork and manual work, from first design to launch.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
@@ -50,7 +51,7 @@ export function Hero() {
                 </a>
               </Button>
               <Button variant="ghost" size="xl" asChild>
-                <a href="#projects">See my project</a>
+                <a href="#services">What I can build</a>
               </Button>
             </div>
 
@@ -61,50 +62,7 @@ export function Hero() {
           </motion.div>
         </div>
 
-        <div className="relative mx-auto aspect-square w-full max-w-[17rem] sm:max-w-sm lg:max-w-none">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.85 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.7, ease }}
-            className="absolute top-[7%] left-[7%] size-[74%] overflow-hidden rounded-full"
-          >
-            <img
-              src="/myprofileimg.webp"
-              alt={profile.name}
-              width={900}
-              height={900}
-              fetchPriority="high"
-              className="size-full object-cover"
-            />
-          </motion.div>
-          <svg
-            viewBox="0 0 100 100"
-            aria-hidden="true"
-            fill="none"
-            strokeWidth="4"
-            strokeLinecap="round"
-            className="absolute inset-0 size-full stroke-primary"
-          >
-            <motion.circle
-              cx="44"
-              cy="44"
-              r="37"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 1, delay: 0.2, ease: "easeInOut" }}
-            />
-            <motion.line
-              x1="70.5"
-              y1="70.5"
-              x2="90"
-              y2="90"
-              className="stroke-marigold"
-              initial={{ pathLength: 0, opacity: 0 }}
-              animate={{ pathLength: 1, opacity: 1 }}
-              transition={{ duration: 0.35, delay: 1.15, ease: "easeOut" }}
-            />
-          </svg>
-        </div>
+        <IdBadge />
       </div>
     </section>
   )

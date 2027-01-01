@@ -50,10 +50,12 @@ export function Contact() {
         className="mx-auto max-w-6xl bg-[#2a49c8] px-6 py-16 text-white sm:px-12 sm:py-24"
       >
         <h2 className="max-w-3xl font-heading text-4xl leading-[1.02] font-extrabold tracking-tight text-balance sm:text-6xl">
-          Looking for an engineer who can own the whole feature?
+          Have a system to build or a role to fill?
         </h2>
         <p className="mt-6 max-w-xl text-lg text-white/85">
-          I'm open to remote and onsite roles. Tell me what you're building at{" "}
+          Business owners, describe the problem in your own words, no technical
+          terms needed. Hiring teams, I'm open to remote and onsite roles. Write
+          to me at{" "}
           <span className="font-medium break-words text-white select-all">
             {profile.email}
           </span>

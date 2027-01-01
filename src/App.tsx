@@ -5,6 +5,7 @@ import { Navbar } from "@/components/navbar"
 import { MobileCta } from "@/components/mobile-cta"
 import { Hero } from "@/components/sections/hero"
 import { Process } from "@/components/sections/process"
+import { Services } from "@/components/sections/services"
 import { Projects } from "@/components/sections/projects"
 import { Experience } from "@/components/sections/experience"
 import { Skills } from "@/components/sections/skills"
@@ -22,6 +23,7 @@ function App() {
             <main>
               <Hero />
               <Process />
+              <Services />
               <Projects />
               <Experience />
               <Skills />

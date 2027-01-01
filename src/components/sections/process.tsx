@@ -12,17 +12,17 @@ import { cn } from "@/lib/utils"
 const steps = [
   {
     title: "Design",
-    text: "User flows, wireframes, and prototypes in Figma.",
+    text: "You see the screens first, as Figma wireframes and prototypes.",
     place: "Figma",
   },
   {
     title: "Build",
-    text: "The RESTful API and the interface that uses it.",
+    text: "I make it work: the screens, and the API behind them.",
     place: "localhost:3000",
   },
   {
     title: "Ship",
-    text: "Docker containers and GitLab pipelines, through to release.",
+    text: "It goes live, with Docker and GitLab keeping updates repeatable.",
     place: "Production",
   },
 ]
