@@ -1,3 +1,16 @@
+import {
+  ChartColumn,
+  CodeXml,
+  Container,
+  Database,
+  FolderCheck,
+  Gavel,
+  MonitorSmartphone,
+  PenTool,
+  Server,
+  ShieldCheck,
+} from "lucide-react"
+
 // Content here mirrors the resume PDF. Update both together.
 
 export const profile = {
@@ -13,6 +26,7 @@ export const profile = {
 export const services = [
   {
     title: "Online selling and auctions",
+    icon: Gavel,
     benefit:
       "A place for customers to browse, bid, and buy, connected to your stock and transaction records.",
     proof:
@@ -21,6 +35,7 @@ export const services = [
   },
   {
     title: "Systems that replace paperwork",
+    icon: FolderCheck,
     benefit:
       "Records, forms, and fees move out of folders and into one system your staff can use.",
     proof:
@@ -29,6 +44,7 @@ export const services = [
   },
   {
     title: "Control over who can do what",
+    icon: ShieldCheck,
     benefit:
       "Each person gets access that fits their job. Important changes need approval and leave a record.",
     proof:
@@ -37,6 +53,7 @@ export const services = [
   },
   {
     title: "Reports without the manual work",
+    icon: ChartColumn,
     benefit:
       "The system prepares your business reports, so nobody has to put them together by hand.",
     proof: "I automated business reports that used to be manual at Palawan.",
@@ -47,16 +64,19 @@ export const services = [
 export const skills = [
   {
     category: "Languages",
+    icon: CodeXml,
     plain: "What I write software in",
     items: ["JavaScript (ES6+)", "TypeScript", "PHP", "Python", "SQL", "HTML5", "CSS3"],
   },
   {
     category: "Back-End",
+    icon: Server,
     plain: "The part that runs behind the scenes: rules, records, and security",
     items: ["Laravel", "Node.js", "RESTful APIs", "Microservices"],
   },
   {
     category: "Front-End",
+    icon: MonitorSmartphone,
     plain: "The part people see and use, on phones and computers",
     items: [
       "React.js",
@@ -68,16 +88,19 @@ export const skills = [
   },
   {
     category: "Databases",
+    icon: Database,
     plain: "Where your information is stored",
     items: ["MySQL", "PostgreSQL", "SQL Server"],
   },
   {
     category: "DevOps & Tools",
+    icon: Container,
     plain: "How updates are released, and how reports are made",
     items: ["Docker", "Podman", "GitLab CI/CD", "Git", "JasperReports", "Postman"],
   },
   {
     category: "UI/UX Design",
+    icon: PenTool,
     plain: "Planning screens so they are easy to use",
     items: ["Figma", "Wireframing", "Prototyping", "Design Systems"],
   },

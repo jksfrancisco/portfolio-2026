@@ -6,13 +6,17 @@ import {
   useReducedMotion,
   type PanInfo,
 } from "framer-motion"
-import { ChevronLeft, ChevronRight } from "lucide-react"
+import { ChevronLeft, ChevronRight, Maximize2 } from "lucide-react"
+import { ScreenshotViewer } from "@/components/screenshot-viewer"
 import { cn } from "@/lib/utils"
 
 type Screenshot = { src: string; alt: string; caption: string }
 
 const arrow =
   "absolute top-1/2 z-10 flex size-12 -translate-y-1/2 items-center justify-center rounded-full bg-marigold text-marigold-ink opacity-0 shadow-lg transition-opacity outline-none focus-visible:opacity-100 focus-visible:ring-3 focus-visible:ring-ring group-hover:opacity-100 disabled:pointer-events-none disabled:opacity-0! [@media(hover:none)]:hidden"
+
+/** Small or touch screens, where the screenshots are too small to read. */
+const MOBILE = "(max-width: 767px), (hover: none)"
 
 /** Swipe, drag, use the arrows or dots, or press the left and right keys. */
 export function ScreenshotCarousel({
@@ -27,6 +31,8 @@ export function ScreenshotCarousel({
   const indexRef = useRef(0)
   const [index, setIndex] = useState(0)
   const [limit, setLimit] = useState(0)
+  const [viewing, setViewing] = useState(false)
+  const dragged = useRef(false)
   const reduceMotion = useReducedMotion()
   const x = useMotionValue(0)
   const last = screenshots.length - 1
@@ -62,6 +68,12 @@ export function ScreenshotCarousel({
     goTo(index + (travel < -enough ? 1 : travel > enough ? -1 : 0))
   }
 
+  const onSlideClick = (i: number) => {
+    if (dragged.current || !window.matchMedia(MOBILE).matches) return
+    if (i === index) setViewing(true)
+    else goTo(i)
+  }
+
   return (
     <div
       role="group"
@@ -80,6 +92,12 @@ export function ScreenshotCarousel({
             dragConstraints={{ left: limit, right: 0 }}
             dragElastic={0.12}
             dragMomentum={false}
+            onPointerDownCapture={() => {
+              dragged.current = false
+            }}
+            onDragStart={() => {
+              dragged.current = true
+            }}
             onDragEnd={onDragEnd}
             style={{ x }}
             className="relative flex w-full cursor-grab gap-3 select-none active:cursor-grabbing sm:gap-5"
@@ -88,8 +106,9 @@ export function ScreenshotCarousel({
               <li
                 key={shot.src}
                 aria-hidden={i !== index}
+                onClick={() => onSlideClick(i)}
                 className={cn(
-                  "w-[90%] shrink-0 transition-opacity duration-500",
+                  "relative w-[90%] shrink-0 transition-opacity duration-500",
                   i !== index && "opacity-40"
                 )}
               >
@@ -101,6 +120,16 @@ export function ScreenshotCarousel({
                   draggable={false}
                   className="h-auto w-full rounded-xl border border-input bg-[#05070f]"
                 />
+                {/* Its click is handled by the slide around it. */}
+                {i === index && (
+                  <button
+                    type="button"
+                    aria-label={`Open ${shot.caption} full width`}
+                    className="absolute right-2 bottom-2 hidden size-11 place-items-center rounded-full bg-marigold text-marigold-ink shadow-lg outline-none focus-visible:ring-3 focus-visible:ring-ring max-md:grid [@media(hover:none)]:grid"
+                  >
+                    <Maximize2 aria-hidden className="size-5" />
+                  </button>
+                )}
               </li>
             ))}
           </motion.ul>
@@ -152,6 +181,14 @@ export function ScreenshotCarousel({
           ))}
         </div>
       </div>
+
+      <ScreenshotViewer
+        open={viewing}
+        onOpenChange={setViewing}
+        screenshots={screenshots}
+        index={index}
+        onIndexChange={goTo}
+      />
     </div>
   )
 }

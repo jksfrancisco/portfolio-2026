@@ -25,8 +25,18 @@ export function Services() {
                 transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                 className="mb-5 block h-1 origin-left bg-marigold"
               />
-              <h3 className="font-heading text-xl font-bold">{service.title}</h3>
-              <p className="mt-2 text-lg text-pretty">{service.benefit}</p>
+              <div className="flex items-center gap-3.5">
+                <span
+                  aria-hidden
+                  className="grid size-11 shrink-0 place-items-center rounded-lg bg-primary text-primary-foreground"
+                >
+                  <service.icon className="size-5.5" />
+                </span>
+                <h3 className="font-heading text-xl font-bold">
+                  {service.title}
+                </h3>
+              </div>
+              <p className="mt-4 text-lg text-pretty">{service.benefit}</p>
               <p className="mt-3 text-muted-foreground">{service.proof}</p>
               <p className="mt-3 text-sm text-muted-foreground">
                 Built with {service.tools}

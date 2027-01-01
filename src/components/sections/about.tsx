@@ -1,10 +1,11 @@
+import { Award, Briefcase, Building2, GraduationCap, MapPin } from "lucide-react"
 import { SectionHeading } from "@/components/section-heading"
 import { certification, education, profile } from "@/lib/data"
 
 const facts = [
-  { label: "Experience", value: "4 years" },
-  { label: "Industries", value: "Fintech and education" },
-  { label: "Based in", value: profile.location },
+  { icon: Briefcase, label: "Experience", value: "4 years" },
+  { icon: Building2, label: "Industries", value: "Fintech and education" },
+  { icon: MapPin, label: "Based in", value: profile.location },
 ]
 
 export function About() {
@@ -21,7 +22,10 @@ export function About() {
             <dl className="mt-8 flex flex-wrap gap-x-12 gap-y-5">
               {facts.map((fact) => (
                 <div key={fact.label}>
-                  <dt className="text-sm text-muted-foreground">{fact.label}</dt>
+                  <dt className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                    <fact.icon aria-hidden className="size-4 text-primary" />
+                    {fact.label}
+                  </dt>
                   <dd className="font-medium">{fact.value}</dd>
                 </div>
               ))}
@@ -29,14 +33,18 @@ export function About() {
           </div>
 
           <div id="education" className="scroll-mt-24">
-            <h3 className="font-heading text-xl font-bold">Education</h3>
+            <h3 className="flex items-center gap-2.5 font-heading text-xl font-bold">
+              <GraduationCap aria-hidden className="size-6 text-primary" />
+              Education
+            </h3>
             <div className="mt-4 border-l-4 border-primary pl-4">
               <p className="font-medium">{education.degree}</p>
               <p className="text-muted-foreground">{education.school}</p>
               <p className="text-sm text-muted-foreground">{education.period}</p>
             </div>
 
-            <h3 className="mt-10 font-heading text-xl font-bold">
+            <h3 className="mt-10 flex items-center gap-2.5 font-heading text-xl font-bold">
+              <Award aria-hidden className="size-6 text-primary" />
               Certification
             </h3>
             <div className="mt-4 border-l-4 border-primary pl-4">

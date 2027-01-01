@@ -19,12 +19,18 @@ export function Skills() {
               transition={{ staggerChildren: 0.035 }}
               className="grid gap-3 border-t border-input py-5 sm:grid-cols-[17rem_1fr] sm:gap-8"
             >
-              <dt>
-                <span className="font-heading text-lg font-semibold">
-                  {group.category}
-                </span>
-                <span className="mt-0.5 block text-sm text-pretty text-muted-foreground">
-                  {group.plain}
+              <dt className="flex gap-3">
+                <group.icon
+                  aria-hidden
+                  className="mt-1 size-5 shrink-0 text-primary"
+                />
+                <span>
+                  <span className="font-heading text-lg font-semibold">
+                    {group.category}
+                  </span>
+                  <span className="mt-0.5 block text-sm text-pretty text-muted-foreground">
+                    {group.plain}
+                  </span>
                 </span>
               </dt>
               <dd className="flex flex-wrap content-start items-start gap-2">

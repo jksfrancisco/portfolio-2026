@@ -1,6 +1,14 @@
-import { motion, useScroll, useSpring, useTransform } from "framer-motion"
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion"
 
 const PERIOD = 1000
+/** Furthest the threads fall behind the scroll, in pixels. */
+const MAX_TRAIL = 90
 
 /** One wave drawn twice, so sliding it by half its width loops seamlessly. */
 function wave(y: number, height: number, phase: number) {
@@ -20,14 +28,17 @@ const layers = [
   { y: 700, height: 75, phase: 4, seconds: 56, reverse: false, lag: 0.8 },
 ]
 // Strands in a layer drift apart and back together along the wave.
-const strands = [0, 1, 2, 3]
+const strands = [0, 1, 2]
 
 /** Faint threads that drift behind the page and trail the scroll a little. */
 export function ThreadBackground() {
   const { scrollY } = useScroll()
-  const trailing = useSpring(scrollY, { stiffness: 60, damping: 20, mass: 0.6 })
-  const delay = useTransform([scrollY, trailing], ([now, late]: number[]) =>
-    Math.max(-110, Math.min(110, (late - now) * 0.3))
+  const reduceMotion = useReducedMotion()
+  // Both followers ease, so a wheel notch never makes the threads jump.
+  const close = useSpring(scrollY, { stiffness: 90, damping: 19 })
+  const late = useSpring(scrollY, { stiffness: 28, damping: 10.6 })
+  const delay = useTransform([close, late], ([ahead, behind]: number[]) =>
+    reduceMotion ? 0 : Math.tanh((behind - ahead) / 600) * MAX_TRAIL
   )
   const near = useTransform(delay, (d) => d * layers[0].lag)
   const middle = useTransform(delay, (d) => d * layers[1].lag)
@@ -37,10 +48,10 @@ export function ThreadBackground() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden text-primary opacity-[0.17] dark:opacity-[0.16]"
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden text-primary opacity-[0.08] dark:opacity-[0.07]"
     >
       {layers.map((layer, i) => (
-        <motion.div key={layer.y} style={{ y: shifts[i] }} className="absolute inset-0">
+        <motion.div key={layer.y} style={{ y: shifts[i] }} className="absolute inset-0 will-change-transform">
           <svg
             viewBox={`0 0 ${PERIOD * 2} 1000`}
             preserveAspectRatio="none"
@@ -55,9 +66,9 @@ export function ThreadBackground() {
             {strands.map((s) => (
               <path
                 key={s}
-                d={wave(layer.y + s * 9, layer.height - s * 13, layer.phase + s * 0.16)}
+                d={wave(layer.y + s * 12, layer.height - s * 17, layer.phase + s * 0.16)}
                 vectorEffect="non-scaling-stroke"
-                strokeWidth={s === 0 ? 1.75 : 1}
+                strokeWidth={1}
               />
             ))}
           </svg>
