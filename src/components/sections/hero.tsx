@@ -34,8 +34,8 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.5 }}
           >
             <p className="mt-6 max-w-xl text-xl text-pretty text-muted-foreground sm:text-2xl">
-              Full stack software engineer. I design the interface, build the
-              system behind it, and ship both to production.
+              Software engineer. I design the interface, build the system behind
+              it, and ship both to production.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
@@ -50,7 +50,7 @@ export function Hero() {
                 </a>
               </Button>
               <Button variant="ghost" size="xl" asChild>
-                <a href="#projects">See my projects</a>
+                <a href="#projects">See my project</a>
               </Button>
             </div>
 

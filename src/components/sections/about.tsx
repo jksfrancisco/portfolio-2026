@@ -1,5 +1,5 @@
 import { SectionHeading } from "@/components/section-heading"
-import { education, profile } from "@/lib/data"
+import { certification, education, profile } from "@/lib/data"
 
 const facts = [
   { label: "Experience", value: "3+ years" },
@@ -30,15 +30,22 @@ export function About() {
 
           <div id="education" className="scroll-mt-24">
             <h3 className="font-heading text-xl font-bold">Education</h3>
-            <ul className="mt-5 space-y-6">
-              {education.map((edu) => (
-                <li key={edu.degree} className="border-l-4 border-primary pl-4">
-                  <p className="font-medium">{edu.degree}</p>
-                  <p className="text-muted-foreground">{edu.school}</p>
-                  <p className="text-sm text-muted-foreground">{edu.period}</p>
-                </li>
-              ))}
-            </ul>
+            <div className="mt-4 border-l-4 border-primary pl-4">
+              <p className="font-medium">{education.degree}</p>
+              <p className="text-muted-foreground">{education.school}</p>
+              <p className="text-sm text-muted-foreground">{education.period}</p>
+            </div>
+
+            <h3 className="mt-10 font-heading text-xl font-bold">
+              Certification
+            </h3>
+            <div className="mt-4 border-l-4 border-primary pl-4">
+              <p className="font-medium">{certification.name}</p>
+              <p className="text-muted-foreground">{certification.issuer}</p>
+              <p className="text-sm text-muted-foreground">
+                {certification.date}
+              </p>
+            </div>
           </div>
         </div>
       </div>

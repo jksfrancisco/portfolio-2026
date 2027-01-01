@@ -15,7 +15,7 @@ import { profile } from "@/lib/data"
 import { cn } from "@/lib/utils"
 
 const navLinks = [
-  { label: "Projects", href: "#projects" },
+  { label: "Project", href: "#projects" },
   { label: "Experience", href: "#experience" },
   { label: "Skills", href: "#skills" },
   { label: "About", href: "#about" },

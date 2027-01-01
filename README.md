@@ -1,6 +1,6 @@
 # James Kheil Francisco — Portfolio
 
-Personal portfolio site for James Kheil Francisco, Full Stack Software Engineer & UI/UX Designer.
+Personal portfolio site for James Kheil Francisco, Software Engineer.
 
 Built with React, TypeScript, Vite, Tailwind CSS, shadcn/ui, and Framer Motion.
 

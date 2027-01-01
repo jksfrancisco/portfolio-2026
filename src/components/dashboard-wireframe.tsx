@@ -1,7 +1,7 @@
 const stats = [134, 741, 1350, 1957]
 
-/** Wireframe of the ZIMS dashboard, drawn on the same grid as its screenshot. */
-export function ZimsWireframe() {
+/** Wireframe of the school system dashboard, drawn on the same grid as its screenshot. */
+export function DashboardWireframe() {
   return (
     <svg
       viewBox="0 0 2576 1396"

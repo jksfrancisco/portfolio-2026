@@ -6,7 +6,7 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion"
-import { ZimsWireframe } from "@/components/zims-wireframe"
+import { DashboardWireframe } from "@/components/dashboard-wireframe"
 import { cn } from "@/lib/utils"
 
 const steps = [
@@ -17,7 +17,7 @@ const steps = [
   },
   {
     title: "Build",
-    text: "The database, the API, and the interface that uses them.",
+    text: "The RESTful API and the interface that uses it.",
     place: "localhost:3000",
   },
   {
@@ -111,7 +111,7 @@ export function Process() {
               <div className="relative aspect-[2576/1396]">
                 <img
                   src="/screenshots/zims-dashboard.webp"
-                  alt="ZIMS dashboard showing student and employee totals and enrollment by level"
+                  alt="School system dashboard showing student and employee totals and enrollment by level"
                   width={1600}
                   height={867}
                   className="absolute inset-0 size-full"
@@ -119,7 +119,7 @@ export function Process() {
                 {!reduceMotion && (
                   <>
                     <motion.div style={{ clipPath }} className="absolute inset-0">
-                      <ZimsWireframe />
+                      <DashboardWireframe />
                     </motion.div>
                     <motion.div
                       aria-hidden
@@ -131,7 +131,7 @@ export function Process() {
               </div>
             </div>
             <figcaption className="mt-3 max-lg:[@media(max-height:700px)]:hidden text-sm text-muted-foreground">
-              ZIMS, the school management system I designed and built alone.
+              The school management system I architected and developed.
             </figcaption>
           </figure>
         </div>
