@@ -47,7 +47,7 @@ export function Contact() {
         whileInView={{ clipPath: "inset(0% 0% 0% 0% round 24px)" }}
         viewport={{ once: true, amount: 0.35 }}
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        className="mx-auto max-w-6xl bg-[#2a49c8] px-6 py-16 text-white sm:px-12 sm:py-24"
+        className="mx-auto max-w-6xl bg-[#22367f] px-6 py-16 text-white sm:px-12 sm:py-24"
       >
         <h2 className="max-w-3xl font-heading text-4xl leading-[1.02] font-extrabold tracking-tight text-balance sm:text-6xl">
           Have a system to build or a role to fill?

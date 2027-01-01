@@ -8,7 +8,7 @@ export function DashboardWireframe() {
       aria-hidden="true"
       fill="none"
       strokeWidth="5"
-      className="size-full bg-[#e9eefc] stroke-[#2a49c8]"
+      className="size-full bg-[#e6ebf7] stroke-[#22367f]"
     >
       <path d="M0 97H2576M97 97V1396" />
       <circle cx="130" cy="48" r="30" />
