@@ -54,7 +54,7 @@ function Progression({ steps }: { steps: Step[] }) {
 
 export function Experience() {
   return (
-    <section id="experience" className="scroll-mt-16 bg-muted py-20 sm:py-28">
+    <section id="experience" className="scroll-mt-16 bg-muted/80 py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading title="Three roles at one company" />
 

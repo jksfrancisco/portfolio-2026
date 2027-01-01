@@ -145,6 +145,12 @@
   }
 }
 
+@keyframes drift {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 /* Theme change: the new theme opens outward from the toggle button. */
 ::view-transition-old(root) {
   animation: none;

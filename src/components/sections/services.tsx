@@ -4,7 +4,7 @@ import { services } from "@/lib/data"
 
 export function Services() {
   return (
-    <section id="services" className="scroll-mt-16 bg-muted py-20 sm:py-28">
+    <section id="services" className="scroll-mt-16 bg-muted/80 py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           title="What I can build for your business"
